@@ -1,0 +1,13 @@
+window,estimator,n,rmse_ms
+5,latest sample,939,13.912
+5,minimum RTT,939,12.028
+5,lowest-RTT half (spec),939,7.767
+5,mean of all,939,6.123
+9,latest sample,859,13.915
+9,minimum RTT,859,11.269
+9,lowest-RTT half (spec),859,5.787
+9,mean of all,859,4.594
+17,latest sample,699,13.851
+17,minimum RTT,699,11.115
+17,lowest-RTT half (spec),699,3.875
+17,mean of all,699,3.296
