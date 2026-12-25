@@ -115,6 +115,8 @@ Manual execution: run `python3 server.py`, then launch four clients in separate 
 ```bash
 # Run all 5 scenarios on loopback (requires Linux + root for tc netem and tcpdump)
 sudo python3 evaluate_netem.py --runs 5 --actions 5 --window 17 --out results
+> **Note on command count:** The harness default in `evaluate_netem.py` is `--runs 5 --actions 10` (**50 coordinated commands** per `netem` profile). The published outputs in `results/` were recorded with `--runs 5 --actions 5 --window 17` (**25 coordinated commands** × 4 clients = 100 client-actions per scenario). Pass `--actions 10` to reproduce the full 50-command run.
+
 
 # Run clean -> 40+/-20 ms jitter -> clean convergence demo
 sudo python3 evaluate_netem.py --convergence-demo --window 17 --out results
