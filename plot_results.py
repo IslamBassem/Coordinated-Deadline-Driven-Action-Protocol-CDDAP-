@@ -2,7 +2,6 @@
 """Render 300 DPI evaluation charts from results/*.csv (needs matplotlib, numpy)."""
 import argparse
 import csv
-from curses import raw
 import math
 import os
 from collections import defaultdict
@@ -158,9 +157,12 @@ def estimator_analysis(sync, out, results):
 
 
 def ablation_plot(results, raw, out):
-    sets = {5: raw}
-    for w in (9, 17):
-        sets[w] = read(os.path.join(results, "ablation", f"w{w}", "raw_metrics.csv"))
+    win = int(raw[0].get("window", 5))
+    sets = {win: raw}
+    for w in (5, 9, 17):
+        if w not in sets:
+            sets[w] = read(os.path.join(results, "ablation", f"w{w}", "raw_metrics.csv"))
+    sets = dict(sorted(sets.items()))
     data = {w: [float(r["execution_divergence_ms"]) for r in rows
                 if r["scenario"] == "high_jitter" and r["execution_divergence_ms"]]
             for w, rows in sets.items() if rows}
